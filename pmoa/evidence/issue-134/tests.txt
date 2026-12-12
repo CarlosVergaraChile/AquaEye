@@ -1,0 +1,28 @@
+fa6cd4d20f41be0000079728bdba2a96d74b6a2d
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+✔ rango económico consistente sin Monte Carlo inventado (1.526276ms)
+✔ faltan fuentes: nunca inferir confianza (4.198106ms)
+✔ favorable solo bajo los supuestos incluso en extremo conservador (0.235344ms)
+✔ rechazar rangos invertidos, negativos, no numéricos (0.381884ms)
+✔ jamás mezclar NOK/USD o horizontes distintos (0.275134ms)
+✔ registro observado no atribuye causalidad (0.173601ms)
+✔ CSV funciona con comillas, números y valores observados (0.249205ms)
+✔ rechazar alternativas duplicadas y más de 10 (0.188153ms)
+✔ La plantilla contiene dos alternativas válidas, sin datos de empresa (1.82104ms)
+✔ Acepta comillas y delimitador punto y coma (0.220792ms)
+✔ Rechaza mezclas de moneda, horizonte, filas incompletas (0.542677ms)
+✔ Rechaza importes ambiguos 1.000,00 y fórmulas (0.184287ms)
+✔ Rechaza CSV grande, duplicados y más de 10 alternativas (0.364689ms)
+✔ Rechaza CSV malformado sin alterar otras entradas (0.207953ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.683494
+390px offline OK: base, shock, repeat, export, invalidation, reset
+1366px offline OK: base, shock, repeat, export, invalidation, reset
+AquaEye browser E2E: load, compare, CSV import, observed result, CSV export all passed

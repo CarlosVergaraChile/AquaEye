@@ -1,0 +1,332 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AquaEye · Decision Desk | Demo</title><style>
+:root{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#172f40;background:#f2f6f6}
+*{box-sizing:border-box}body{margin:0}header{background:#143c48;color:#fff;padding:42px max(22px,calc((100vw - 1180px)/2))}
+header h1{font-size:clamp(30px,4vw,47px);margin:7px 0;letter-spacing:-1px}header p{color:#cfdee2;max-width:760px}
+.kicker{color:#bfe4cf;font-size:12px;text-transform:uppercase;letter-spacing:.18em;font-weight:800}
+main{max-width:1220px;margin:auto;padding:24px}section{background:#fff;border:1px solid #dbe7e7;border-radius:14px;padding:23px;margin-bottom:18px}
+h2{margin:0 0 15px;font-size:22px}h3{margin:0 0 11px;font-size:17px}
+.warn{padding:13px 15px;border-radius:8px;background:#fff3d8;border-left:4px solid #c98b25;font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:17px}.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{display:grid;gap:5px;font-size:13px;font-weight:700}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #aabfc5;border-radius:8px;font:inherit;color:#17394a}textarea{min-height:68px}button{background:#136d73;color:#fff;font:inherit;font-weight:750;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;margin:4px 8px 4px 0}.secondary{background:#e8f2f2;color:#144f58}.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.metric{padding:17px;border-radius:9px;background:#eaf3f3}.metric strong{display:block;font-size:24px;overflow-wrap:anywhere}.metric small{color:#527178}
+.note{font-size:12px;color:#677f85}#error{color:#b02d2d;font-weight:700}.report{padding:14px;background:#f3f7f8;border-radius:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f5;padding:16px;border-radius:10px;font-size:12px}
+@media(max-width:850px){.row,.inputs{grid-template-columns:1fr}.resultgrid{grid-template-columns:1fr}}a{color:#16777c}ul{padding-left:18px}
+
+#brief{background:#103945;color:#fff;padding:clamp(18px,4vw,40px);overflow-wrap:anywhere}
+#headline{font-size:clamp(22px,3vw,32px);line-height:1.2;margin:8px 0 24px}
+#chart p,#risk{font-size:14px;color:#cff1ed}
+#chart p{margin:0 0 20px}
+.scale{position:relative;height:8px;border-radius:8px;margin:15px 8px;background:linear-gradient(to right,#335663 var(--start),#74e1cc var(--start) var(--end),#335663 var(--end))}
+.scale::before,.scale::after{content:"";position:absolute;top:50%;transform:translate(-50%,-50%);background:white}
+.scale::before{width:2px;height:23px;left:var(--zero)}
+.scale::after{width:14px;height:14px;border-radius:50%;background:#ffca73;left:var(--base);border:2px solid #103945}
+#brief button{background:#74e1cc;color:#103945}
+#brief .secondary{background:#e2f3f3}
+.row>* ,label,input,select,textarea{min-width:0}
+.report{overflow-wrap:anywhere}
+@media(max-width:560px){main{padding:12px}section{padding:14px}header{padding:22px}#brief button{width:100%}}
+</style></head><body>
+<header><span class="kicker">AquaEye · Salmonicultura / Caso ficticio</span><h1>¿Conviene invertir en esta intervención?</h1>
+<p>Comparación económica de alternativas con rangos, fuentes y evidencia. Diseñado para complementar los sistemas biológicos y productivos de una salmonera.</p></header>
+<main>
+<section id="brief">
+<span class="kicker">Comité de inversión · Datos sintéticos</span>
+<h2 id="headline" aria-live="polite"></h2>
+<div id="chart"></div>
+<small>La línea blanca marca el equilibrio. El punto dorado indica el neto base. Los extremos muestran escenarios posibles bajo los supuestos ingresados.</small>
+<p id="risk"></p>
+<button id="stress">Probar sobrecosto de A del 50 %</button>
+<button id="restore" class="secondary">Restablecer ejemplo</button>
+<p><small>La prueba carga el caso ficticio con un 50 % adicional en los tres costos de A. Ambos botones reemplazan los datos del formulario.</small></p>
+</section><section><p class="warn"><strong>DEMOSTRACIÓN FICTICIA.</strong> Los valores iniciales son inventados, no corresponden a una salmonera real. No hay pronóstico biológico, conectores, IA generativa ni base de datos. Los cálculos se ejecutan localmente. No ingreses información confidencial.</p>
+<p class="note">No sustituye evaluaciones de bienestar animal, sanidad, regulación ni decisiones profesionales. Compara estimaciones aportadas por el usuario, no descubre por sí mismo beneficios causales.</p></section>
+<section><h2>1. Contexto de la decisión</h2><div class="inputs">
+<label>Moneda<select id="currency"><option>USD</option><option>CLP</option><option>NOK</option><option>EUR</option></select></label>
+<label>Horizonte<select id="horizon"><option>12 meses</option><option>6 meses</option><option>1 ciclo productivo</option></select></label>
+<label>Tipo de decisión<select id="subject"><option>Operación y alimentación</option><option>Sanidad / bienestar</option><option>Planta / rendimiento</option><option>Servicio o proveedor</option></select></label>
+</div><p class="note">Todos los montos corresponden a la misma moneda y el mismo horizonte. Beneficios y costos son incrementales respecto de «no intervenir».</p></section>
+<div class="row"><section class="case" data-i="0"><h2>2. Alternativa A</h2><div class="inputs" style="grid-template-columns:1fr"><label>Intervención<input class="name" value="Ajuste de alimentación (ficticio)" maxlength="160"></label></div><h3>Beneficios incrementales estimados</h3>
+<div class="inputs"><label>Mínimo<input type="number" min="0" step="any" class="bLow" value="10000"></label><label>Base<input type="number" min="0" step="any" class="bBase" value="25000"></label><label>Máximo<input type="number" min="0" step="any" class="bHigh" value="50000"></label></div>
+<h3 style="margin-top:18px">Costo total de intervenir</h3><div class="inputs"><label>Mínimo<input type="number" min="0" step="any" class="cLow" value="9000"></label><label>Base<input type="number" min="0" step="any" class="cBase" value="16000"></label><label>Máximo<input type="number" min="0" step="any" class="cHigh" value="30000"></label></div>
+<label style="margin-top:13px">Fuentes y calidad de evidencia<textarea class="evidence">EJEMPLO FICTICIO: estimaciones no verificadas.</textarea></label>
+<label style="margin-top:13px">Supuestos y condiciones<textarea class="assumptions">Beneficio y costo incrementales referidos a 12 meses; no probado en producción.</textarea></label><h3 style="margin-top:17px">Resultado observado (opcional, al finalizar)</h3><div class="inputs"><label>Beneficio real<input type="number" min="0" step="any" class="actualBenefit" placeholder="Sin medir"></label><label>Costo real<input type="number" min="0" step="any" class="actualCost" placeholder="Sin medir"></label></div><label style="margin-top:12px">Fuente del resultado real<input class="actualSource" placeholder="Acta o reporte, sin datos sensibles" maxlength="300"></label></section>
+<section class="case" data-i="1"><h2>3. Alternativa B</h2><div class="inputs" style="grid-template-columns:1fr"><label>Intervención<input class="name" value="Servicio externo (ficticio)" maxlength="160"></label></div><h3>Beneficios incrementales estimados</h3>
+<div class="inputs"><label>Mínimo<input type="number" min="0" step="any" class="bLow" value="2000"></label><label>Base<input type="number" min="0" step="any" class="bBase" value="28000"></label><label>Máximo<input type="number" min="0" step="any" class="bHigh" value="65000"></label></div>
+<h3 style="margin-top:18px">Costo total de intervenir</h3><div class="inputs"><label>Mínimo<input type="number" min="0" step="any" class="cLow" value="11000"></label><label>Base<input type="number" min="0" step="any" class="cBase" value="23000"></label><label>Máximo<input type="number" min="0" step="any" class="cHigh" value="38000"></label></div>
+<label style="margin-top:13px">Fuentes y calidad de evidencia<textarea class="evidence">EJEMPLO FICTICIO: oferta simulada, no una cotización real.</textarea></label>
+<label style="margin-top:13px">Supuestos y condiciones<textarea class="assumptions">No existe evaluación sanitaria ni estimación del impacto animal.</textarea></label><h3 style="margin-top:17px">Resultado observado (opcional, al finalizar)</h3><div class="inputs"><label>Beneficio real<input type="number" min="0" step="any" class="actualBenefit" placeholder="Sin medir"></label><label>Costo real<input type="number" min="0" step="any" class="actualCost" placeholder="Sin medir"></label></div><label style="margin-top:12px">Fuente del resultado real<input class="actualSource" placeholder="Acta o reporte, sin datos sensibles" maxlength="300"></label></section></div>
+<section><h2>Importación rápida desde planilla</h2><p class="note">Descarga la plantilla, modifica sus montos ficticios y vuelve a importar el CSV. Un solo tipo de moneda, un horizonte y dos alternativas. Nunca uses cifras confidenciales en una demo pública.</p><button id="template" class="secondary">Descargar plantilla CSV</button><label style="display:inline-block;font-weight:600;margin:0 12px">Importar CSV de dos alternativas<input id="csvfile" type="file" accept=".csv,text/csv" style="max-width:230px"></label><hr style="border:0;border-top:1px solid #dbe7e7;margin:18px 0"><button id="evaluate">Comparar alternativas</button><button id="csv" class="secondary">Exportar comparación CSV</button><button id="report" class="secondary">Descargar ficha de decisión TXT</button>
+<p id="error" role="alert"></p></section>
+<section><h2>4. Resultados: rangos, no predicciones</h2><div id="results" class="row"></div><p class="note">El escenario conservador usa beneficio mínimo menos costo máximo. El escenario optimista usa beneficio máximo menos costo mínimo. No son percentiles ni probabilidades.</p></section>
+<section><h2>5. Ficha para el comité de decisión</h2><pre id="memo"></pre><p class="note">La decisión final requiere evaluación operacional y sanitaria; esta herramienta no recomienda ni ejecuta automáticamente intervenciones.</p></section>
+</main>
+<script type="module">
+const {evaluateDecision,compareDecisions,exportDecisionCSV}=(()=>{
+/**
+ * AquaEye Decision Desk v0.1.
+ * A transparent decision comparison, NOT a biological, causal or financial forecast.
+ * All monetary amounts MUST share a currency and evaluation horizon.
+ * No personal, client-confidential or production data should be used in the public demo.
+ */
+const money=(n,name)=>{if(typeof n!=="number"||!Number.isFinite(n)||n<0||n>1e15)throw new Error(name+": se requiere monto finito no negativo");return n};
+const text=(s,name,max=160)=>{if(typeof s!=="string"||!s.trim()||s.length>max)throw new Error(name+": texto obligatorio y limitado");return s.trim()};
+const MONEY=["CLP","USD","NOK","EUR"];
+function ordered(x,name){
+ if(!x||typeof x!=="object"||Array.isArray(x))throw new Error(name+": se requieren tres montos");
+ const low=money(x.low,name+".low"),base=money(x.base,name+".base"),high=money(x.high,name+".high");
+ if(low>base||base>high)throw new Error(name+": debe cumplirse mínimo <= base <= máximo");
+ return {low,base,high};
+}
+function evaluateDecision(input){
+ if(!input||typeof input!=="object"||Array.isArray(input))throw new Error("decisión inválida");
+ const name=text(input.name,"nombre"),horizon=text(input.horizon,"horizonte",80);
+ const currency=input.currency;if(!MONEY.includes(currency))throw new Error("moneda inválida");
+ const benefits=ordered(input.benefits,"beneficios"),costs=ordered(input.costs,"costos");
+ const evidence=typeof input.evidence==="string"?input.evidence.trim():"";
+ if(evidence.length>900)throw new Error("fuente demasiado larga");
+ const assumptions=typeof input.assumptions==="string"?input.assumptions.trim():"";
+ if(assumptions.length>1200)throw new Error("supuestos demasiado largos");
+ const net={conservative:benefits.low-costs.high,base:benefits.base-costs.base,optimistic:benefits.high-costs.low};
+ const threshold=costs.base;
+ const classification=!evidence?"EVIDENCIA_PENDIENTE":
+    net.optimistic<0?"NO_FAVORABLE_EN_ESCENARIOS":
+    net.conservative>0?"FAVORABLE_BAJO_SUPUESTOS":
+    "INCIERTO";
+ const actual=input.actual;
+ let outcome=null;
+ if(actual!==undefined&&actual!==null){
+   if(typeof actual!=="object"||Array.isArray(actual))throw new Error("resultado observado inválido");
+   const observedBenefit=money(actual.benefit,"beneficio observado");
+   const observedCost=money(actual.cost,"costo observado");
+   const source=text(actual.source,"fuente resultado",300);
+   outcome={benefit:observedBenefit,cost:observedCost,net:observedBenefit-observedCost,
+     varianceVsBase:observedBenefit-observedCost-net.base,source,
+     caution:"Diferencia descriptiva; no atribuye causalidad ni supone impacto incremental sin un contrafactual válido."};
+ }
+ return {name,horizon,currency,benefits,costs,assumptions,evidence,
+   net,breakEvenBenefit:threshold,
+   classification,outcome,
+   caveat:"Montos ingresados por el usuario. El rango combina extremos, no es intervalo estadístico ni predicción. No autoriza intervenciones sanitarias ni sustituye la evaluación de cumplimiento o bienestar animal."};
+}
+function compareDecisions(inputs){
+ if(!Array.isArray(inputs)||inputs.length<1||inputs.length>10)throw new Error("se requieren entre 1 y 10 alternativas");
+ const decisions=inputs.map(evaluateDecision);
+ const currency=decisions[0].currency,horizon=decisions[0].horizon;
+ if(decisions.some(x=>x.currency!==currency||x.horizon!==horizon))
+   throw new Error("no comparar distintas monedas o horizontes");
+ const names=new Set(decisions.map(x=>x.name.toLowerCase()));
+ if(names.size!==decisions.length)throw new Error("nombres duplicados");
+ return {currency,horizon,decisions,
+   disclaimer:"Comparación de hipótesis, NO recomendación automática. Revisar riesgos, ética, bienestar, regulación y factibilidad con especialistas."};
+}
+function exportDecisionCSV(summary){
+ if(!summary||!Array.isArray(summary.decisions))throw new Error("resumen inválido");
+ const head=["Alternativa","Moneda","Horizonte","Beneficio_min","Beneficio_base","Beneficio_max","Costo_min","Costo_base","Costo_max","Neto_conservador","Neto_base","Neto_optimista","Clasificacion","Fuente","Supuestos","Neto_observado"];
+ const quote=x=>'"'+String(x??"").replaceAll('"','""')+'"';
+ const lines=summary.decisions.map(d=>[d.name,d.currency,d.horizon,d.benefits.low,d.benefits.base,d.benefits.high,d.costs.low,d.costs.base,d.costs.high,d.net.conservative,d.net.base,d.net.optimistic,d.classification,d.evidence,d.assumptions,d.outcome?.net??""].map(quote).join(";"));
+ return "\uFEFF"+[head.join(";"),...lines].join("\r\n");
+}
+
+return {evaluateDecision,compareDecisions,exportDecisionCSV};
+})();
+const {importDecisionCSV,decisionTemplateCSV}=(()=>{
+/**
+ * Strict CSV bridge for the standalone AquaEye commercial DEMO.
+ * Schema is explicit. Money in ONE currency per file, decimal separator DOT.
+ * No Excel auto-detection, currency conversion, or use of proprietary exports.
+ */
+
+const HEADERS=["alternativa","moneda","horizonte","beneficio_min","beneficio_base","beneficio_max","costo_min","costo_base","costo_max","fuente","supuestos"];
+const MAX_BYTES=100000;
+function parseDelimited(raw,delimiter){
+ const rows=[],row=[];let cell="",quoted=false,afterQuote=false;
+ const add=()=>{row.push(cell);cell="";afterQuote=false};
+ for(let i=0;i<raw.length;i++){
+  const c=raw[i];
+  if(quoted){
+   if(c==='"'&&raw[i+1]==='"'){cell+='"';i++}
+   else if(c==='"'){quoted=false;afterQuote=true}
+   else cell+=c;
+  }else if(afterQuote){
+   if(c===delimiter)add();
+   else if(c==="\n"||c==="\r"){add();rows.push(row.splice(0));if(c==="\r"&&raw[i+1]==="\n")i++}
+   else if(c!==" "&&c!=="\t")throw Error("Texto inesperado tras comillas CSV");
+  }else if(c==='"'&&!cell){quoted=true}
+  else if(c===delimiter)add();
+  else if(c==="\n"||c==="\r"){add();rows.push(row.splice(0));if(c==="\r"&&raw[i+1]==="\n")i++}
+  else if(c==='"')throw Error("Comillas CSV mal ubicadas");
+  else cell+=c;
+ }
+ if(quoted)throw Error("CSV tiene comillas sin cierre");
+ if(cell||row.length||afterQuote){add();rows.push(row)}
+ return rows.filter(x=>x.some(c=>c.trim()));
+}
+const numeric=(value,name)=>{
+ if(typeof value!=="string"||! /^(?:0|[1-9]\d*)(?:\.\d+)?$/.test(value.trim()))
+  throw Error(name+": use número sin separador de miles y punto decimal (ej. 12500.50)");
+ const n=Number(value);if(!Number.isFinite(n))throw Error(name+": número inválido");return n;
+};
+function importDecisionCSV(text){
+ if(typeof text!=="string"||new TextEncoder().encode(text).length>MAX_BYTES)throw Error("El CSV supera 100 KB o no es texto");
+ const clean=text.replace(/^\uFEFF/,"");
+ const headerLine=clean.split(/\r?\n/,1)[0];
+ const delimiter=headerLine.includes(";")?";":",";
+ const rows=parseDelimited(clean,delimiter);
+ if(rows.length<2||rows.length>11)throw Error("Se requiere cabecera y entre 1 y 10 alternativas");
+ if(rows[0].length!==HEADERS.length||rows[0].some((h,i)=>h.trim().toLowerCase()!==HEADERS[i]))
+  throw Error("Cabeceras no corresponden a la plantilla AquaEye");
+ const inputs=rows.slice(1).map((cells,i)=>{
+  if(cells.length!==HEADERS.length)throw Error("Fila "+(i+2)+": número de columnas incorrecto");
+  const [name,currency,horizon,bl,bb,bh,cl,cb,ch,evidence,assumptions]=cells.map(x=>x.trim());
+  if(!evidence)throw Error("Fila "+(i+2)+": fuente/evidencia obligatoria para importación");
+  return {name,currency,horizon,benefits:{
+   low:numeric(bl,"beneficio_min fila "+(i+2)),base:numeric(bb,"beneficio_base fila "+(i+2)),high:numeric(bh,"beneficio_max fila "+(i+2))
+  },costs:{
+   low:numeric(cl,"costo_min fila "+(i+2)),base:numeric(cb,"costo_base fila "+(i+2)),high:numeric(ch,"costo_max fila "+(i+2))
+  },evidence,assumptions};
+ });
+ return compareDecisions(inputs);
+}
+function csvSafe(value){
+ const s=String(value??"");
+ // Spreadsheet formula injection: prefix any formula-like cell with a literal apostrophe
+ const safe=/^[\s]*[=+\-@\t\r]/.test(s)?"'"+s:s;
+ return '"'+safe.replaceAll('"','""')+'"';
+}
+function decisionTemplateCSV(){
+ return "\uFEFF"+[HEADERS,
+  ["Intervención A (EJEMPLO)","USD","12 meses","10000","25000","50000","9000","16000","30000","FICTICIO sin fuente real","Montos inventados para DEMO"],
+  ["Intervención B (EJEMPLO)","USD","12 meses","2000","28000","65000","11000","23000","38000","FICTICIO sin fuente real","Montos inventados para DEMO"]
+ ].map(r=>r.map(csvSafe).join(";")).join("\r\n");
+}
+const decisionCsvColumns=Object.freeze([...HEADERS]);
+
+return {importDecisionCSV,decisionTemplateCSV};
+})();
+const {brief}=(()=>{
+
+
+// Show the same validated scenarios as the detailed decision sheet.
+function brief(inputs) {
+  const summary = compareDecisions(inputs);
+  const [a,b] = summary.decisions;
+  const gap = a.net.base - b.net.base;
+  const format = value => new Intl.NumberFormat("es-CL", {
+    maximumFractionDigits: 2, style: "currency", currency: summary.currency,
+    currencyDisplay: "code"
+  }).format(value);
+  const headline = gap === 0 ? "Las dos alternativas empatan en el escenario base"
+    : (gap > 0 ? "A" : "B") + " supera a " + (gap > 0 ? "B" : "A") +
+      " en " + format(Math.abs(gap)) + " en el escenario base";
+  const values = summary.decisions.flatMap(d => Object.values(d.net));
+  const min = Math.min(0,...values), max = Math.max(0,...values);
+  const position = n => 100 * (n-min) / (max-min || 1);
+  const chart = document.querySelector("#chart");
+  chart.replaceChildren();
+  for (const [i,d] of summary.decisions.entries()) {
+    const label = document.createElement("strong");
+    label.textContent = (i ? "B · " : "A · ") + d.name;
+    const line = document.createElement("div");
+    line.className = "scale";
+    line.setAttribute("aria-hidden","true");
+    line.style.setProperty("--zero",position(0)+"%");
+    line.style.setProperty("--start",position(d.net.conservative)+"%");
+    line.style.setProperty("--end",position(d.net.optimistic)+"%");
+    line.style.setProperty("--base",position(d.net.base)+"%");
+    const range = document.createElement("p");
+    range.textContent = "Conservador " + format(d.net.conservative) +
+      "  ·  Base " + format(d.net.base) + "  ·  Optimista " + format(d.net.optimistic);
+    chart.append(label,line,range);
+  }
+  document.querySelector("#headline").textContent = headline;
+  document.querySelector("#risk").textContent = (min < 0
+    ? "Hay escenarios con pérdidas. ¿Qué evidencia respalda el beneficio mínimo?"
+    : "¿Qué costos podrían faltar en el presupuesto?") + " Horizonte de análisis · " + summary.horizon;
+}
+
+return {brief};
+})();
+const $$=(sel,scope=document)=>scope.querySelector(sel),all=sel=>[...document.querySelectorAll(sel)];
+let current=null;
+const output=$$("#results"),memo=$$("#memo"),error=$$("#error");
+function money(x,currency){return new Intl.NumberFormat("es-CL",{style:"currency",currency,maximumFractionDigits:0}).format(x)}
+function item(el){
+ const get=(c)=>$$("#"+c,el);
+ const value=(c)=>{const field=$$("."+c,el);if(field.value.trim()==="")throw new Error("Completa todos los montos");return Number(field.value)};
+ const b=$$(".actualBenefit",el).value.trim(),c=$$(".actualCost",el).value.trim(),source=$$(".actualSource",el).value.trim();
+ if((b||c||source)&&(!b||!c||!source))throw new Error("Para registrar resultados observados se requieren beneficio, costo y fuente.");
+ return {name:$$(".name",el).value,horizon:$$("#horizon").value,currency:$$("#currency").value,
+ benefits:{low:value("bLow"),base:value("bBase"),high:value("bHigh")},
+ costs:{low:value("cLow"),base:value("cBase"),high:value("cHigh")},
+ evidence:$$(".evidence",el).value,assumptions:$$(".assumptions",el).value,
+ actual:b?{benefit:Number(b),cost:Number(c),source}:undefined};
+}
+function render(){
+ try{
+  const inputs=all(".case").map(item);current=compareDecisions(inputs);brief(inputs);error.textContent="";output.replaceChildren();
+  const details=[];
+  for(const d of current.decisions){
+   const c=document.createElement("div");c.className="report";
+   const h=document.createElement("h3");h.textContent=d.name;c.append(h);
+   const metrics=document.createElement("div");metrics.className="resultgrid";
+   for(const [label,n] of [["Conservador",d.net.conservative],["Base",d.net.base],["Optimista",d.net.optimistic]]){
+    const box=document.createElement("div");box.className="metric";
+    const strong=document.createElement("strong");strong.textContent=money(n,d.currency);
+    const small=document.createElement("small");small.textContent=label;box.append(strong,small);metrics.append(box);
+   }
+   c.append(metrics);if(d.outcome){const observed=document.createElement("p");observed.textContent="Neto observado: "+money(d.outcome.net,d.currency)+" · desviación descriptiva frente al escenario base: "+money(d.outcome.varianceVsBase,d.currency);c.append(observed)}const p=document.createElement("p");p.textContent="Lectura: "+d.classification.replaceAll("_"," ").toLowerCase()+". Beneficio necesario para cubrir costo base: "+money(d.breakEvenBenefit,d.currency);c.append(p);output.append(c);
+   details.push(d.name+" | Fuente: "+(d.evidence||"NO INFORMADA")+"\nSupuestos: "+(d.assumptions||"NO INFORMADOS")+
+   "\nNeto conservador / base / optimista: "+[d.net.conservative,d.net.base,d.net.optimistic].map(v=>money(v,d.currency)).join(" / ")+"\n");
+  }
+  memo.textContent="AQUAEYE — FICHA DE DECISIÓN DEMOSTRATIVA\nMoneda: "+current.currency+"\nHorizonte: "+current.horizon+
+   "\nTema: "+$$("#subject").value+"\n\n"+details.join("\n")+
+   "\nREVISAR antes de decidir: procedencia de estimaciones, sensibilidad, normas vigentes, bienestar animal y factibilidad de implementación.\n"+
+   current.disclaimer+"\n"+current.decisions[0].caveat;
+ }catch(e){error.textContent=e.message;current=null;output.replaceChildren();$$("#chart").replaceChildren();$$("#headline").textContent="Revisa los datos";$$("#risk").textContent=e.message;memo.textContent="Corrige las entradas para generar la ficha."}
+}
+function download(text,name,mime){const url=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$$("#evaluate").addEventListener("click",render);
+$$("#csv").addEventListener("click",()=>{render();if(current)download(exportDecisionCSV(current),"aquaeye_escenarios_DEMO.csv","text/csv;charset=utf-8")});
+$$("#report").addEventListener("click",()=>{render();if(current)download(memo.textContent,"aquaeye_ficha_DECISION_DEMO.txt","text/plain;charset=utf-8")});
+
+function fillCard(card,decision){
+ const put=(cls,val)=>{const el=$$("."+cls,card);if(!el)throw Error("Falta campo "+cls);el.value=val};
+ put("name",decision.name);put("bLow",decision.benefits.low);put("bBase",decision.benefits.base);put("bHigh",decision.benefits.high);
+ put("cLow",decision.costs.low);put("cBase",decision.costs.base);put("cHigh",decision.costs.high);
+ put("evidence",decision.evidence);put("assumptions",decision.assumptions);
+ put("actualBenefit","");put("actualCost","");put("actualSource","");
+}
+$$("#template").addEventListener("click",()=>download(decisionTemplateCSV(),"aquaeye_plantilla_DEMO.csv","text/csv;charset=utf-8"));
+$$("#csvfile").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  if(file.size>100000)throw Error("El archivo supera 100 KB");
+  const imported=importDecisionCSV(await file.text());
+  if(imported.decisions.length!==2)throw Error("Esta pantalla requiere exactamente dos alternativas");
+  // Everything is validated BEFORE touching the current form.
+  if(![...$$("#horizon").options].some(o=>o.value===imported.horizon))throw Error("Horizonte no soportado en pantalla");
+  $$("#currency").value=imported.currency;
+  $$("#horizon").value=imported.horizon;
+  all(".case").forEach((card,i)=>fillCard(card,imported.decisions[i]));
+  render();
+ }catch(ex){error.textContent="CSV rechazado: "+ex.message}
+ finally{e.target.value=""}
+});
+function example(multiplier){
+ for(const el of all(".case input,.case textarea"))el.value=el.defaultValue;
+ for(const el of all("select"))el.selectedIndex=0;
+ for(const cls of ["cLow","cBase","cHigh"]){
+   const field=$$(".case ."+cls);
+   field.value=Number(field.defaultValue)*multiplier;
+ }
+ if(multiplier!==1)$$(".case .assumptions").value+=" Sobrecosto ficticio del 50 %.";
+ render();
+}
+$$("#stress").onclick=()=>example(1.5);
+$$("#restore").onclick=()=>example(1);
+document.addEventListener("input",e=>{if(e.target.id!=="csvfile")render()});
+render();
+</script></body></html>
