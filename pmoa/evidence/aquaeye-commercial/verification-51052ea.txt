@@ -1,0 +1,5 @@
+AquaEye Commercial Pack Verification (gemini/aquaeye-commercial-pack)
+- Base: origin/coipo/134-aquaeye @ 51052ea (PR #4, unmodified)
+- Node unit tests: `node --test tests/decision-desk.test.mjs tests/import-csv.test.mjs` -> 14/14 PASS
+- Playwright MCP headless check (http://127.0.0.1:8133/AquaEye.html): 1440px scrollWidth === 1440, captures 1440px & 390px saved
+- Data disclaimer: Deterministic fictional economic scenarios, requiring site calibration.
